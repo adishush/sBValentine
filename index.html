@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💕 Will You Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Dancing+Script:wght@400;700&family=Heebo:wght@300;400;700;900&family=Amatic+SC:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- ==========================================
+         STEP 1: THE MEME IMAGE WITH CLICKABLE OPTIONS
+         ========================================== -->
+    <section class="step step-1 active" id="step1">
+        <div class="meme-container">
+            <img src="images/Untitled.jpg" alt="Will you be my valentine?" class="meme-image" id="memeImage">
+            <!-- Clickable overlay buttons positioned on top of the meme answers -->
+            <div class="meme-options" id="memeOptions">
+                <button class="meme-btn" data-answer="yes" id="btnA">A. Yes</button>
+                <button class="meme-btn" data-answer="yes" id="btnB">B. A</button>
+                <button class="meme-btn" data-answer="yes" id="btnC">C. B</button>
+                <button class="meme-btn" data-answer="yes" id="btnD">D. C</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STEP 2: THE FORMAL INVITATION
+         ========================================== -->
+    <section class="step step-2" id="step2">
+        <div class="invitation-container">
+            <div class="invitation-card">
+                <div class="card-ornament top-left">❦</div>
+                <div class="card-ornament top-right">❦</div>
+
+                <div class="invitation-header">
+                    <span class="hearts-decoration">💕</span>
+                    <h1 class="groom-name">שני אליהו</h1>
+                    <p class="subtitle">העונה לשם אשתי לעתיד ואהבת חיי</p>
+                </div>
+
+                <div class="invitation-divider">
+                    <span class="line"></span>
+                    <span class="heart-icon">♥</span>
+                    <span class="line"></span>
+                </div>
+
+                <div class="invitation-body">
+                    <p class="invite-text">
+                        מזמין אותך לחגוג איתי את הוולנטיין ביחד.
+                    </p>
+                    <p class="invite-question">
+                        את בטח שואלת, מה בתכנון?
+                        <br>
+                        <span class="small-note">(למרות שאת כבר יודעת חצי)</span>
+                    </p>
+                    <p class="invite-cta">
+                        אבל בואי אפרט לך...
+                    </p>
+                </div>
+
+                <div class="card-ornament bottom-left">❦</div>
+                <div class="card-ornament bottom-right">❦</div>
+            </div>
+
+            <button class="btn-continue" id="btnContinue">
+                <span>גלי את התוכנית</span>
+                <span class="btn-arrow">↓</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STEP 3: INTERACTIVE MAP WITH LOCATIONS
+         ========================================== -->
+    <section class="step step-3" id="step3">
+        <div class="map-section-header">
+            <h2>🗺️ המסלול שלנו</h2>
+            <p class="map-subtitle">לחצי על הסיכות כדי לגלות מה מחכה לנו</p>
+        </div>
+        <div class="map-wrapper">
+            <div id="map"></div>
+        </div>
+
+        <!-- Location Detail Modal -->
+        <div class="location-modal hidden" id="locationModal">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">✕</button>
+                <div class="modal-image-container">
+                    <img src="" alt="" class="modal-image" id="modalImage">
+                    <div class="modal-step-badge" id="modalBadge"></div>
+                </div>
+                <div class="modal-text">
+                    <h3 id="modalTitle"></h3>
+                    <p id="modalDescription"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-footer">
+            <p>Valentine's Day 2026 💕</p>
+        </div>
+    </section>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
